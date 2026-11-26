@@ -42,6 +42,8 @@
         };
       };
 
+      checks.${system}.steam-root = import ./tests/steam-root.nix { inherit pkgs; };
+
       overlays.default = final: prev: {
         millennium = final.callPackage ./millennium.nix {
           inherit millennium-src;
