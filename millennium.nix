@@ -135,6 +135,8 @@ let
       patchShebangs src/typescript/node_modules
       (cd src/typescript/ttc && bun node_modules/.bin/rollup -c)
       ${tsBuildCmds}
+      # Native compilation only needs the generated frontend bundles.
+      rm -rf ${tsDirs}
     '';
 
     installPhase = ''
@@ -193,6 +195,8 @@ let
       patchShebangs src/typescript/node_modules
       (cd src/typescript/ttc && bun node_modules/.bin/rollup -c)
       ${tsBuildCmds}
+      # Native compilation only needs the generated frontend bundles.
+      rm -rf ${tsDirs}
 
       mkdir -p src/instrumentation/loopback/.cargo
       cat > src/instrumentation/loopback/.cargo/config.toml << 'EOF'
